@@ -1,8 +1,10 @@
 # ADR-0013: Trial the Recommended Fullsend Setup for Red Hat AI Repositories
 
-**Status**: Proposed
+**Status**: Accepted
 
 **Date**: 2026-12-07
+
+**Supersedes**: [ADR-0012](0012-fullsend-automation.md)
 
 **Authors**: @jwm4
 
@@ -39,7 +41,10 @@ The recommended practices being trialled:
    `.fullsend/config.yaml` and the workflows `fullsend.yaml`,
    `fullsend-fork-pr.yaml`, `fullsend-poll-jira.yml` and `prioritize.yml`
    under `.github/workflows/` from it. To change a setting or upgrade, edit
-   `repos.yaml` and run the installer again.
+   `repos.yaml` and run the installer again (see Notes).
+   `repos.yaml` carries no hand-written comments: whenever the installer
+   has something to record in the file, it rewrites the whole file and does
+   not keep them. This ADR is where the settings are explained.
 2. **Issues are selected by the Jira "URL" field.** An RHAI issue belongs to
    this repository when its "URL" field is
    `https://github.com/opendatahub-io/mlflow-go`. In RHAI that field is set
@@ -50,17 +55,24 @@ The recommended practices being trialled:
    Nothing has to be maintained per repository and no individuals are
    listed in a public file. Starting an agent is not merging: a run produces
    a pull request that this repository's reviewers and CI still decide on.
+   Looking up group membership requires the service account to hold Jira's
+   "Browse users and groups" global permission. Without it nobody is
+   authorized and no agent starts.
 4. **Triage and code both start from Jira.** Triage runs when a group member
-   opens or edits a matching issue; it comments on and labels the Jira
-   issue. The code agent runs when a group member adds the `ready-to-code`
-   label. Review and fix run on the resulting pull requests. Retro and
-   prioritize are off.
+   opens a matching issue, edits its summary or description, or adds the
+   `ready-for-triage` label; it comments on and labels the Jira issue. The
+   code agent runs when a group member adds the `ready-to-code` label. To
+   ask again, remove the label and add it back. Labels added by anyone
+   outside the group are ignored (`labels: allowlist`). Review and fix run
+   on the resulting pull requests. Retro and prioritize are off.
 5. **A shared service account, not a personal token.** Jira access uses the
    Red Hat AI Jira service account with OAuth client credentials, stored by
    the installer as repository secrets.
 6. **Shared inference with no stored key.** Agents run on Vertex AI in the
    shared Red Hat AI GCP project through workload identity federation, with
-   the same models as other Red Hat AI repositories.
+   the same models as other Red Hat AI repositories. The `wif_provider`
+   path in `repos.yaml` was created by `fullsend inference provision` and
+   is not a secret.
 7. **Privacy settings for a public repository, plus a rule.** For runs
    started from Jira, the agent conversation is kept out of the run artifact
    and agent output out of the job log. The settings do not cover everything
@@ -77,7 +89,10 @@ under `.fullsend/`.
 One part of the trial is temporary. Fullsend is pinned to a commit on its
 main branch, because the installer's Jira support is not in a release yet.
 The recommended practice is to pin a release, and the pin moves to one as
-soon as a release includes that support.
+soon as a release includes that support. The changes it is waiting for are
+fullsend-ai/fullsend#9831 (dispatch built-in agents from Jira without
+registration) and fullsend-ai/fullsend#10134 (poll Jira sources without
+agent bindings). The first release that contains both is new enough.
 
 ## Alternatives Considered
 
@@ -130,12 +145,18 @@ get no triage at all.
 - This repository carries the risk of being first. Practices may change as
   a result of the trial, which means further changes to `repos.yaml` here.
 - Pull requests, commits and branch names written by agents are public and
-  may quote text from RHAI issues. The job log still shows the issue key and
-  labels. The Jira poll also uploads a one-day workflow artifact that holds
+  may quote text from RHAI issues. The job log still shows the issue key,
+  URL, type and labels and the Jira account ID of the person who asked. The
+  Jira poll also uploads a one-day workflow artifact that holds
   the text (up to 4096 characters) of any comment that started a run, such
   as a `/fs-code` comment.
 - Triage comments on and relabels Jira issues that point at this
   repository.
+- Triage starts on its own only for an issue created in the 24 hours
+  before the Jira poll first sees it. Pointing an older issue at this
+  repository does not start triage. For an older issue, a group member
+  edits its summary or description, adds the `ready-for-triage` label, or
+  comments `/fs-triage`.
 - While the pin is a commit, each workflow run builds the Fullsend CLI from
   source, and all built-in agents follow the main branch of the agents
   repository instead of a fixed version. A change merged there reaches this
@@ -155,6 +176,35 @@ get no triage at all.
   pull request merges.
 
 ## Notes
+
+### Changing a setting or upgrading
+
+1. Edit `repos.yaml`. To upgrade, set `github.fullsend_ref` to a released
+   tag or a full commit SHA of `fullsend-ai/fullsend`.
+2. Use a `fullsend` CLI built from that same ref. For a release, download
+   it from the
+   [Fullsend releases page](https://github.com/fullsend-ai/fullsend/releases).
+   For a commit, check it out and run `make go-build`.
+3. As someone with write access to this repository, run
+   `fullsend repos install -f repos.yaml opendatahub-io/mlflow-go --dry-run`,
+   then the same command without `--dry-run`. The first install also takes
+   `--jira-client-id` and `--jira-client-secret` (the Jira service
+   account's OAuth credential) and stores them as repository secrets. Later
+   runs reuse the stored secrets. Do not type the secret on the command
+   line: pass it from an environment variable or a secret store so it stays
+   out of shell history.
+4. Merge the pull request the installer opens, and commit what the
+   installer changed in `repos.yaml`.
+
+When the installer has something to record in `repos.yaml` (the first
+install, or a signing key rotation), it rewrites the whole file in its own
+layout, with a dated two-line header of its own. On the first install it
+adds a `trace_context` block, which identifies
+this installation and holds the public half of the key that signs its run
+traces. That block is not secret (the private half is a repository secret)
+and is not edited by hand.
+
+### Why the previous setup could be replaced
 
 The setup recorded in ADR-0012 no longer runs, which is why replacing it
 loses nothing. Its Jira poll has failed with `401 Unauthorized` since
