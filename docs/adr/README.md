@@ -22,7 +22,7 @@ An ADR is a document that captures an important architectural decision made alon
 | [0010](0010-artifact-management.md) | Artifact Management Client | Accepted | 2026-07-14 |
 | [0011](0011-authentication-hardening.md) | Authentication Hardening | Accepted | 2026-09-10 |
 | [0012](0012-fullsend-automation.md) | Fullsend Automation with OpenAI Models | Superseded by [0013](0013-fullsend-installer-managed.md) | 2026-10-23 |
-| [0013](0013-fullsend-installer-managed.md) | Trial the Recommended Fullsend Setup for Red Hat AI Repositories | Proposed | 2026-12-07 |
+| [0013](0013-fullsend-installer-managed.md) | Trial the Recommended Fullsend Setup for Red Hat AI Repositories | Accepted | 2026-12-07 |
 
 ## Creating a New ADR
 
