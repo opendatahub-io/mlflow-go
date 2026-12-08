@@ -39,4 +39,7 @@ preserve the protobuf registry collision regression test.
 
 Local environment files and scratch documents may exist in a developer's
 checkout. Keep credentials and unrelated working files out of commits and
-review output. Fullsend configuration lives under `.fullsend/`.
+review output. Fullsend is configured in `repos.yaml`;
+`.fullsend/` and the Fullsend workflows (`fullsend*` and `prioritize.yml` under
+`.github/workflows/`) are generated from it by the Fullsend installer and are
+not edited by hand (see ADR-0013).

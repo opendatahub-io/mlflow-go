@@ -1,6 +1,6 @@
 # ADR-0012: Fullsend Automation with OpenAI Models
 
-**Status**: Proposed
+**Status**: Superseded by [ADR-0013](0013-fullsend-installer-managed.md)
 
 **Date**: 2026-10-23
 
@@ -121,12 +121,12 @@ code harness, retain Pi/OpenAI and GitHub dispatch,
 and restrict generated PRs to `main`. Epic children provide implementation
 context rather than independent dispatches. Jira project-role authorization and
 checkpoint writes are additional activation requirements. See the
-[Jira setup and operations guide](../../.fullsend/jira.md) for pins, credentials,
+Jira setup and operations guide (`.fullsend/jira.md`, removed by ADR-0013) for pins, credentials,
 retry behavior, and the required live smoke test.
 
 ## References
 
-- [Repository setup and activation guide](../../.fullsend/README.md)
+- Repository setup and activation guide (`.fullsend/README.md`, removed by ADR-0013)
 - [Implementation PR #41](https://github.com/opendatahub-io/mlflow-go/pull/41)
 - [ODH Dashboard configuration](https://github.com/opendatahub-io/odh-dashboard/blob/main/.fullsend/config.yaml)
 - [RFE Creator configuration](https://github.com/fullsend-ai/rfe-creator/blob/main/.fullsend/config.yaml)
