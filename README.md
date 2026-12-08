@@ -830,17 +830,28 @@ mlflow-go/
 │   │   ├── client.go           # PromptRegistry API methods
 │   │   ├── prompt.go           # Prompt, PromptInfo types
 │   │   └── options.go          # Domain-specific options
-│   └── mcpregistry/            # MCP Registry sub-client
-│       ├── client.go           # MCPRegistry API methods
-│       ├── server.go           # MCPServer, MCPServerVersion, MCPAccessEndpoint types
-│       └── options.go          # Domain-specific options
+│   ├── mcpregistry/            # MCP Registry sub-client
+│   │   ├── client.go           # MCPRegistry API methods
+│   │   ├── server.go           # MCPServer, MCPServerVersion, MCPAccessEndpoint types
+│   │   └── options.go          # Domain-specific options
+│   └── workspace/              # Workspace sub-client (midstream)
+│       ├── client.go           # Server info and workspace API methods
+│       └── types.go            # ServerInfo, Workspace types
 ├── internal/                   # Internal packages
 │   ├── conv/                   # Shared type-conversion helpers
 │   ├── errors/                 # APIError implementation
 │   ├── artifact/               # Artifact URI resolution and store logic
+│   ├── gen/                    # Generated protobuf code (do not edit)
 │   └── transport/              # HTTP client
-├── sample-app/                 # Demo application
-└── specs/                      # Design documentation
+├── test/
+│   └── integration/            # Integration tests (integration build tag)
+├── tools/
+│   └── proto/                  # Proto fetch and generation inputs
+├── docs/
+│   └── adr/                    # Architecture Decision Records
+├── scripts/                    # Development helper scripts
+├── testdata/                   # Test fixtures
+└── sample-app/                 # Demo application (separate Go module)
 ```
 
 ## License
