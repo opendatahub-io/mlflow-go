@@ -179,7 +179,9 @@ get no triage at all.
 ### Changing a setting or upgrading
 
 1. Edit `repos.yaml`. To upgrade, set `github.fullsend_ref` to a released
-   tag or a full commit SHA of `fullsend-ai/fullsend`.
+   tag of `fullsend-ai/fullsend`. Use a full commit SHA only when you need a
+   change that is not in a release yet: the built-in agents then come from
+   the main branch of `fullsend-ai/agents` and can change between runs.
 2. Use a `fullsend` CLI built from that same ref. For a release, download
    it from the
    [Fullsend releases page](https://github.com/fullsend-ai/fullsend/releases).
