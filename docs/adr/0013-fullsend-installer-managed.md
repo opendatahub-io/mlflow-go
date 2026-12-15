@@ -64,7 +64,10 @@ The recommended practices being trialled:
    code agent runs when a group member adds the `ready-to-code` label. To
    ask again, remove the label and add it back. Labels added by anyone
    outside the group are ignored (`labels: allowlist`). Review and fix run
-   on the resulting pull requests. Retro and prioritize are off.
+   on the resulting pull requests. Retro and prioritize are off. RHAI is
+   listed under `connections.jira.allowed_targets` because triage cannot
+   change labels on an issue without it. The entry also lets agents create
+   issues, change an issue's status and change components in RHAI.
 5. **A shared service account, not a personal token.** Jira access uses the
    Red Hat AI Jira service account with OAuth client credentials, stored by
    the installer as repository secrets.
@@ -86,13 +89,10 @@ To make this possible, the hand-written setup from ADR-0012 is removed: the
 dispatcher, the custom Jira poll and dispatch workflows, and everything
 under `.fullsend/`.
 
-One part of the trial is temporary. Fullsend is pinned to a commit on its
-main branch, because the installer's Jira support is not in a release yet.
-The recommended practice is to pin a release, and the pin moves to one as
-soon as a release includes that support. The changes it is waiting for are
-fullsend-ai/fullsend#9831 (dispatch built-in agents from Jira without
-registration) and fullsend-ai/fullsend#10134 (poll Jira sources without
-agent bindings). The first release that contains both is new enough.
+Fullsend is pinned to a release, which also fixes the built-in agents to the
+matching agents release. The trial started on a commit from Fullsend's main
+branch, because no release included the installer's Jira support yet. v0.59.0
+is the first release that does.
 
 ## Alternatives Considered
 
@@ -157,11 +157,6 @@ get no triage at all.
   repository does not start triage. For an older issue, a group member
   edits its summary or description, adds the `ready-for-triage` label, or
   comments `/fs-triage`.
-- While the pin is a commit, each workflow run builds the Fullsend CLI from
-  source, and all built-in agents follow the main branch of the agents
-  repository instead of a fixed version. A change merged there reaches this
-  repository on its next run. A release pin fixes the agents to the matching
-  agents release.
 - The AISDLC epic skill and its epic-with-children handling are removed. The
   built-in code agent treats each Jira issue on its own.
 - Between merging the removal and merging the installer's pull request,
