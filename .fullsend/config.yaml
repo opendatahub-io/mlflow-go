@@ -44,11 +44,14 @@ connections:
     jira:
         kind: jira
         base_url: https://redhat.atlassian.net
+        allowed_targets:
+            projects:
+                - RHAI
 entity_sources:
     jira:
         projects:
             - RHAI
-        query: '"URL[URL Field]" in ("https://github.com/opendatahub-io/mlflow-go", "https://github.com/opendatahub-io/mlflow-go/") AND statusCategory != Done ORDER BY updated DESC'
+        query: '"URL[URL Field]" in ("https://github.com/opendatahub-io/mlflow-go", "https://github.com/opendatahub-io/mlflow-go/") AND statusCategory != Done'
 artifacts:
     by_source:
         jira: metadata
