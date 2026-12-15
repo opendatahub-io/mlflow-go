@@ -152,6 +152,10 @@ get no triage at all.
   as a `/fs-code` comment.
 - Triage comments on and relabels Jira issues that point at this
   repository.
+- The `allowed_targets` entry covers the whole RHAI project, because
+  Fullsend has no narrower setting. An agent run here is therefore
+  permitted to create or change RHAI issues that do not point at this
+  repository.
 - Triage starts on its own only for an issue created in the 24 hours
   before the Jira poll first sees it. Pointing an older issue at this
   repository does not start triage. For an older issue, a group member
