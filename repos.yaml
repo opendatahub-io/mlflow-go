@@ -5,7 +5,7 @@ defaults:
     inference:
         auth: vertex-wif
 github:
-    fullsend_ref: 33007c4871e444b58231d9b7980a1918348daa12
+    fullsend_ref: v0.59.0
     repos:
         - name: opendatahub-io/mlflow-go
           config:
@@ -53,11 +53,14 @@ github:
                 jira:
                     kind: jira
                     base_url: https://redhat.atlassian.net
+                    allowed_targets:
+                        projects:
+                            - RHAI
             entity_sources:
                 jira:
                     projects:
                         - RHAI
-                    query: '"URL[URL Field]" in ("https://github.com/opendatahub-io/mlflow-go", "https://github.com/opendatahub-io/mlflow-go/") AND statusCategory != Done ORDER BY updated DESC'
+                    query: '"URL[URL Field]" in ("https://github.com/opendatahub-io/mlflow-go", "https://github.com/opendatahub-io/mlflow-go/") AND statusCategory != Done'
             artifacts:
                 by_source:
                     jira: metadata
